@@ -1,62 +1,191 @@
 import { FormEvent, useMemo, useState } from "react";
 
-const latestMovies = [
-  ["Maan Karate (2014) Original DVDRip", " Tamil 2014 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added "],
-  ["Arunachalam (1997) Original DVDRip", " Tamil 1997 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added "],
-  ["Uzhaippali (1993) Original DVDRip", " Tamil 1993 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added "],
-  ["Thiruthani (2012) Original DVDRip", " Tamil 2012 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added "],
-  ["Sivaji (2007) Original DVDRip", " Tamil 2007 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added "],
-  ["Deepavali (2007) Original DVDRip", " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added "],
-  ["Ananthapurathu Veedu (2010) Original DVDRip", " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added "],
-  ["Thaandavam (2012) Original DVDRip", " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added "],
-  ["Ponnumani (1993) Original DVDRip", " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added "],
-  ["Sachein (2005) Original DVDRip", " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added "],
-  ["Uyire (1998) Original DVDRip", " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added "],
-  ["Unnai Ninaithu (2002) Original DVDRip", " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added "],
-  ["Drohi (2010) Original DVDRip (Rating: 6.4/10)", " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ", "HD"],
-  ["Enemy (2021) Original DVDRip", " Tamil HD Movie Mp4, Mp4 HD + Single Part Added "],
-  ["Vaayai Moodi Pesavum (2014), Idhu Kathirvelan Kadhal (2014) HD DVDRip", " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ", "HD"],
-  ["Azhagai Irukkirai Bayamai Irukkirathu (2006), Punnagai Poove (2003) ​HD DVDRip", " Tamil HD Movie Mp4, Mp4 HD + Single Part Added "],
-  ["Oviya Win Kadhal Kathai (2021) Original DVDRip", " Tamil HD Movie Mp4, Mp4 HD + Single Part Added "],
-  ["Prithviraj’s Mozhi (2007) HD DVDRip", " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ", "HD"],
-  ["Keshavan (2021) Original DVDRip", " Tamil HD Movie Mp4, Mp4 HD + Single Part Added "],
-  ["Pazhagiya Naatkal (2021) Original DVDRip", " Tamil HD Movie Mp4, Mp4 HD + Single Part Added "],
+// Replace placeholder `href` and `downloadText` values with real destination URLs and link labels.
+type MovieItem = {
+  title: string;
+  detail: string;
+  badge?: string;
+  downloadText?: string;
+  href: string;
+};
+
+type CategoryItem = {
+  label: string;
+  href: string;
+  isNewPage?: boolean;
+};
+
+const latestMovies: MovieItem[] = [
+  {
+    title: "Maan Karate (2014) Original DVDRip",
+    detail: " Tamil 2014 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Arunachalam (1997) Original DVDRip",
+    detail: " Tamil 1997 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Uzhaippali (1993) Original DVDRip",
+    detail: " Tamil 1993 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Thiruthani (2012) Original DVDRip",
+    detail: " Tamil 2012 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Sivaji (2007) Original DVDRip",
+    detail: " Tamil 2007 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Deepavali (2007) Original DVDRip",
+    detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Ananthapurathu Veedu (2010) Original DVDRip",
+    detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Thaandavam (2012) Original DVDRip",
+    detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Ponnumani (1993) Original DVDRip",
+    detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Sachein (2005) Original DVDRip",
+    detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Uyire (1998) Original DVDRip",
+    detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Unnai Ninaithu (2002) Original DVDRip",
+    detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Drohi (2010) Original DVDRip (Rating: 6.4/10)",
+    detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
+    badge: "HD",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Enemy (2021) Original DVDRip",
+    detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Vaayai Moodi Pesavum (2014), Idhu Kathirvelan Kadhal (2014) HD DVDRip",
+    detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
+    badge: "HD",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Azhagai Irukkirai Bayamai Irukkirathu (2006), Punnagai Poove (2003) ​HD DVDRip",
+    detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Oviya Win Kadhal Kathai (2021) Original DVDRip",
+    detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Prithviraj’s Mozhi (2007) HD DVDRip",
+    detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
+    badge: "HD",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Keshavan (2021) Original DVDRip",
+    detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
+  {
+    title: "Pazhagiya Naatkal (2021) Original DVDRip",
+    detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
+    downloadText: "Download Now",
+    href: "https://moviesda36.com/movies.php",
+  },
 ];
 
-const downloadCategories = [
-  "Tamil 2026 Movies",
-  "Tamil 2025 Movies",
-  "Tamil 2024 Movies",
-  "Tamil 2023 Movies",
-  "Tamil 2022 Movies",
-  "Tamil 2021 Movies",
-  "Tamil 2020 Movies",
-  "Tamil 2019 Movies",
-  "Tamil 2018 Movies",
-  "Tamil 2017 Movies",
-  "Tamil 2016 Movies",
-  "Tamil 2015 Movies",
-  "Tamil 2012 Movies",
-  "Tamil Movies Collection",
-  "Tamil Single Parts Movies",
-  "Tamil HD Mobile Movies",
-  "Tamil Dubbed Movies [Hollywood]",
+const featuredDownloadCategory: CategoryItem = {
+  label: "Tamil 2026 Movies",
+  href: "https://moviesda36.com/moviesda-tamil-movies-2026/",
+  isNewPage: true,
+};
+
+const downloadCategories: CategoryItem[] = [
+  { label: "Tamil 2026 Movies", href: "https://moviesda36.com/tamil-2026-movies/" },
+  { label: "Tamil 2025 Movies", href: "https://moviesda36.com/tamil-2025-movies/" },
+  { label: "Tamil 2024 Movies", href: "https://moviesda36.com/tamil-2024-movies/" },
+  { label: "Tamil 2023 Movies", href: "https://moviesda36.com/tamil-2023-movies/" },
+  { label: "Tamil 2022 Movies", href: "https://moviesda36.com/tamil-2022-movies/" },
+  { label: "Tamil 2021 Movies", href: "https://moviesda36.com/tamil-2021-mo1vies/" },
+  { label: "Tamil 2020 Movies", href: "https://moviesda36.com/tamil-2020-movies/" },
+  { label: "Tamil 2019 Movies", href: "https://moviesda36.com/tamil-2019-movies/" },
+  { label: "Tamil 2018 Movies", href: "https://moviesda36.com/tamil-2018-movies/" },
+  { label: "Tamil 2017 Movies", href: "https://moviesda36.com/tamil-2017-movies/" },
+  { label: "Tamil 2016 Movies", href: "https://moviesda36.com/tamil-2016-movies/" },
+  { label: "Tamil 2015 Movies", href: "https://moviesda36.com/tamil-2015-movies/" },
+  { label: "Tamil 2012 Movies", href: "https://moviesda36.com/tamil-2012-movies/" },
+  { label: "Tamil Movies Collection", href: "https://moviesda36.com/tamil-movies-collection/" },
+  { label: "Tamil Single Parts Movies", href: "https://moviesda36.com/moviesda-tamil-collections/" },
+  { label: "Tamil HD Mobile Movies", href: "https://moviesda36.com/tamil-hd-movies/" },
+  { label: "Tamil Dubbed Movies [Hollywood]", href: "https://www.isaidub.world/" },
 ];
 
-const moreCategories = [
-  "Tamil A to Z Movies",
-  "Latest Tamil Web Series",
-  "Tamil Dubbed Movies [Indian Movies]",
-  "Tamil Daily Movies",
+const moreCategories: CategoryItem[] = [
+  { label: "Tamil A to Z Movies", href: "https://moviesda36.com/tamil-atoz-movies/" },
+  { label: "Latest Tamil Web Series", href: "https://moviesda36.com/tamil-web-series-download/" },
+  { label: "Tamil Dubbed Movies [Indian Movies]", href: "https://moviesda36.com/tamil-dubbed-movies/" },
+  { label: "Tamil Daily Movies", href: "https://moviesda36.com/tamilrockers-movies/" },
 ];
+
+const requestMovieCategory: CategoryItem = {
+  label: "Request a Movie",
+  href: "https://moviesda36.com/page/movie-request/",
+};
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return <h2 className="section-title">{children}</h2>;
 }
 
-function CategoryRow({ children }: { children: React.ReactNode }) {
+function CategoryRow({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a className="category-row" href="#moviesda-downloads">
+    <a className="category-row" href={href}>
       <img src="/assets/folder.svg" alt="" width="15" height="15" />
       <span>{children}</span>
     </a>
@@ -69,7 +198,7 @@ export default function App() {
   const filteredMovies = useMemo(() => {
     const search = activeQuery.trim().toLowerCase();
     return search
-      ? latestMovies.filter(([title]) => title.toLowerCase().includes(search))
+      ? latestMovies.filter((movie) => movie.title.toLowerCase().includes(search))
       : latestMovies;
   }, [activeQuery]);
 
@@ -135,12 +264,12 @@ export default function App() {
             <strong>Moviesda Tamil</strong> <span>Latest Movies Updates</span>
           </div>
           {filteredMovies.length ? (
-            filteredMovies.map(([title, detail, badge]) => (
+            filteredMovies.map(({ title, detail, badge, downloadText = "Download Now", href }) => (
               <article className="movie-row" key={title}>
                 {badge && <span className="hd-badge">[HD]</span>}
                 <strong>{badge ? ` ${title}` : title}</strong>
                 {detail}
-                <a href="#official-notice">Download Now</a>
+                <a href={href}>{downloadText}</a>
               </article>
             ))
           ) : (
@@ -150,18 +279,25 @@ export default function App() {
 
         <section id="moviesda-downloads">
           <SectionTitle>Moviesda Downloads</SectionTitle>
-          <CategoryRow>
-            Tamil 2026 Movies <span className="new-page">(New Page)</span>
+          <CategoryRow href={featuredDownloadCategory.href}>
+            {featuredDownloadCategory.label}{" "}
+            {featuredDownloadCategory.isNewPage && <span className="new-page">(New Page)</span>}
           </CategoryRow>
           {downloadCategories.map((category) => (
-            <CategoryRow key={category}>{category}</CategoryRow>
+            <CategoryRow key={category.label} href={category.href}>
+              {category.label}
+            </CategoryRow>
           ))}
           <SectionTitle>More Categories</SectionTitle>
           {moreCategories.map((category) => (
-            <CategoryRow key={category}>{category}</CategoryRow>
+            <CategoryRow key={category.label} href={category.href}>
+              {category.label}
+            </CategoryRow>
           ))}
           <SectionTitle>More Choices</SectionTitle>
-          <CategoryRow>Request a Movie</CategoryRow>
+          <CategoryRow href={requestMovieCategory.href}>
+            {requestMovieCategory.label}
+          </CategoryRow>
         </section>
 
         <section id="official-notice">
