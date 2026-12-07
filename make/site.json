@@ -1,1 +1,14 @@
-{}
+{
+  "title": "Tamil Movies Download 2026 | Moviesda Tamil HD Movies & Web Series",
+  "description": "Download and browse latest Tamil movies 2026, Tamil HD 1080p & 720p movies, Tamil dubbed movies, and latest Tamil web series on Moviesda.",
+  "language": "en",
+  "robots": {
+    "index": true
+  },
+  "icons": {
+    "icon": "/favicon.png"
+  },
+  "openGraph": {
+    "image": "/favicon.png"
+  }
+}

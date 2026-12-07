@@ -1,5 +1,10 @@
 import { FormEvent, useMemo, useState } from "react";
 
+// Change `SITE_DOMAIN` in one place to update all domain references and links across the page.
+const SITE_DOMAIN = "moviesda36.com";
+const SITE_DOMAIN_LABEL = SITE_DOMAIN.charAt(0).toUpperCase() + SITE_DOMAIN.slice(1);
+const SITE_BASE_URL = `https://${SITE_DOMAIN}`;
+
 // Replace placeholder `href` and `downloadText` values with real destination URLs and link labels.
 type MovieItem = {
   title: string;
@@ -20,163 +25,163 @@ const latestMovies: MovieItem[] = [
     title: "Maan Karate (2014) Original DVDRip",
     detail: " Tamil 2014 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Arunachalam (1997) Original DVDRip",
     detail: " Tamil 1997 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Uzhaippali (1993) Original DVDRip",
     detail: " Tamil 1993 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Thiruthani (2012) Original DVDRip",
     detail: " Tamil 2012 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Sivaji (2007) Original DVDRip",
     detail: " Tamil 2007 HD Movie 360p Mp4 HD, 720p Mp4 HD + 1080p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Deepavali (2007) Original DVDRip",
     detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Ananthapurathu Veedu (2010) Original DVDRip",
     detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Thaandavam (2012) Original DVDRip",
     detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Ponnumani (1993) Original DVDRip",
     detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Sachein (2005) Original DVDRip",
     detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Uyire (1998) Original DVDRip",
     detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Unnai Ninaithu (2002) Original DVDRip",
     detail: " Tamil Latest 2022 HD Movie 360p Mp4 HD, 320p Mp4 HD + 720p HD Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Drohi (2010) Original DVDRip (Rating: 6.4/10)",
     detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
     badge: "HD",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Enemy (2021) Original DVDRip",
     detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Vaayai Moodi Pesavum (2014), Idhu Kathirvelan Kadhal (2014) HD DVDRip",
     detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
     badge: "HD",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Azhagai Irukkirai Bayamai Irukkirathu (2006), Punnagai Poove (2003) ​HD DVDRip",
     detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Oviya Win Kadhal Kathai (2021) Original DVDRip",
     detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Prithviraj’s Mozhi (2007) HD DVDRip",
     detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
     badge: "HD",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Keshavan (2021) Original DVDRip",
     detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
   {
     title: "Pazhagiya Naatkal (2021) Original DVDRip",
     detail: " Tamil HD Movie Mp4, Mp4 HD + Single Part Added ",
     downloadText: "Download Now",
-    href: "https://moviesda36.com/movies.php",
+    href: `${SITE_BASE_URL}/movies.php`,
   },
 ];
 
 const featuredDownloadCategory: CategoryItem = {
   label: "Tamil 2026 Movies",
-  href: "https://moviesda36.com/moviesda-tamil-movies-2026/",
+  href: `${SITE_BASE_URL}/moviesda-tamil-movies-2026/`,
   isNewPage: true,
 };
 
 const downloadCategories: CategoryItem[] = [
-  { label: "Tamil 2026 Movies", href: "https://moviesda36.com/tamil-2026-movies/" },
-  { label: "Tamil 2025 Movies", href: "https://moviesda36.com/tamil-2025-movies/" },
-  { label: "Tamil 2024 Movies", href: "https://moviesda36.com/tamil-2024-movies/" },
-  { label: "Tamil 2023 Movies", href: "https://moviesda36.com/tamil-2023-movies/" },
-  { label: "Tamil 2022 Movies", href: "https://moviesda36.com/tamil-2022-movies/" },
-  { label: "Tamil 2021 Movies", href: "https://moviesda36.com/tamil-2021-mo1vies/" },
-  { label: "Tamil 2020 Movies", href: "https://moviesda36.com/tamil-2020-movies/" },
-  { label: "Tamil 2019 Movies", href: "https://moviesda36.com/tamil-2019-movies/" },
-  { label: "Tamil 2018 Movies", href: "https://moviesda36.com/tamil-2018-movies/" },
-  { label: "Tamil 2017 Movies", href: "https://moviesda36.com/tamil-2017-movies/" },
-  { label: "Tamil 2016 Movies", href: "https://moviesda36.com/tamil-2016-movies/" },
-  { label: "Tamil 2015 Movies", href: "https://moviesda36.com/tamil-2015-movies/" },
-  { label: "Tamil 2012 Movies", href: "https://moviesda36.com/tamil-2012-movies/" },
-  { label: "Tamil Movies Collection", href: "https://moviesda36.com/tamil-movies-collection/" },
-  { label: "Tamil Single Parts Movies", href: "https://moviesda36.com/moviesda-tamil-collections/" },
-  { label: "Tamil HD Mobile Movies", href: "https://moviesda36.com/tamil-hd-movies/" },
+  { label: "Tamil 2026 Movies", href: `${SITE_BASE_URL}/tamil-2026-movies/` },
+  { label: "Tamil 2025 Movies", href: `${SITE_BASE_URL}/tamil-2025-movies/` },
+  { label: "Tamil 2024 Movies", href: `${SITE_BASE_URL}/tamil-2024-movies/` },
+  { label: "Tamil 2023 Movies", href: `${SITE_BASE_URL}/tamil-2023-movies/` },
+  { label: "Tamil 2022 Movies", href: `${SITE_BASE_URL}/tamil-2022-movies/` },
+  { label: "Tamil 2021 Movies", href: `${SITE_BASE_URL}/tamil-2021-mo1vies/` },
+  { label: "Tamil 2020 Movies", href: `${SITE_BASE_URL}/tamil-2020-movies/` },
+  { label: "Tamil 2019 Movies", href: `${SITE_BASE_URL}/tamil-2019-movies/` },
+  { label: "Tamil 2018 Movies", href: `${SITE_BASE_URL}/tamil-2018-movies/` },
+  { label: "Tamil 2017 Movies", href: `${SITE_BASE_URL}/tamil-2017-movies/` },
+  { label: "Tamil 2016 Movies", href: `${SITE_BASE_URL}/tamil-2016-movies/` },
+  { label: "Tamil 2015 Movies", href: `${SITE_BASE_URL}/tamil-2015-movies/` },
+  { label: "Tamil 2012 Movies", href: `${SITE_BASE_URL}/tamil-2012-movies/` },
+  { label: "Tamil Movies Collection", href: `${SITE_BASE_URL}/tamil-movies-collection/` },
+  { label: "Tamil Single Parts Movies", href: `${SITE_BASE_URL}/moviesda-tamil-collections/` },
+  { label: "Tamil HD Mobile Movies", href: `${SITE_BASE_URL}/tamil-hd-movies/` },
   { label: "Tamil Dubbed Movies [Hollywood]", href: "https://www.isaidub.world/" },
 ];
 
 const moreCategories: CategoryItem[] = [
-  { label: "Tamil A to Z Movies", href: "https://moviesda36.com/tamil-atoz-movies/" },
-  { label: "Latest Tamil Web Series", href: "https://moviesda36.com/tamil-web-series-download/" },
-  { label: "Tamil Dubbed Movies [Indian Movies]", href: "https://moviesda36.com/tamil-dubbed-movies/" },
-  { label: "Tamil Daily Movies", href: "https://moviesda36.com/tamilrockers-movies/" },
+  { label: "Tamil A to Z Movies", href: `${SITE_BASE_URL}/tamil-atoz-movies/` },
+  { label: "Latest Tamil Web Series", href: `${SITE_BASE_URL}/tamil-web-series-download/` },
+  { label: "Tamil Dubbed Movies [Indian Movies]", href: `${SITE_BASE_URL}/tamil-dubbed-movies/` },
+  { label: "Tamil Daily Movies", href: `${SITE_BASE_URL}/tamilrockers-movies/` },
 ];
 
 const requestMovieCategory: CategoryItem = {
   label: "Request a Movie",
-  href: "https://moviesda36.com/page/movie-request/",
+  href: `${SITE_BASE_URL}/page/movie-request/`,
 };
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -192,9 +197,14 @@ function CategoryRow({ href, children }: { href: string; children: React.ReactNo
   );
 }
 
+function getInitialSearchQuery() {
+  if (typeof window === "undefined") return "";
+  return new URLSearchParams(window.location.search).get("q") ?? "";
+}
+
 export default function App() {
-  const [query, setQuery] = useState("");
-  const [activeQuery, setActiveQuery] = useState("");
+  const [query, setQuery] = useState(getInitialSearchQuery);
+  const [activeQuery, setActiveQuery] = useState(getInitialSearchQuery);
   const filteredMovies = useMemo(() => {
     const search = activeQuery.trim().toLowerCase();
     return search
@@ -303,8 +313,8 @@ export default function App() {
         <section id="official-notice">
           <SectionTitle>Official Moviesda Website Notice</SectionTitle>
           <div className="notice">
-            <p><strong>Moviesda36.com</strong> is the only official and current website of Moviesda for downloading <strong>Tamil movies</strong> and the <strong>latest tamil web series</strong>.</p>
-            <p>For your online safety, privacy, and best user experience, always download content only from our official website - <span>moviesda36.com</span>.</p>
+            <p><strong>{SITE_DOMAIN_LABEL}</strong> is the only official and current website of Moviesda for downloading <strong>Tamil movies</strong> and the <strong>latest tamil web series</strong>.</p>
+            <p>For your online safety, privacy, and best user experience, always download content only from our official website - <span>{SITE_DOMAIN}</span>.</p>
             <p>Any other website claiming to be Moviesda is fake, unauthorized, and not associated with us. Avoid duplicate or misleading sites and trust only the original source.</p>
           </div>
           <div className="tags-title">Page Tags :</div>
